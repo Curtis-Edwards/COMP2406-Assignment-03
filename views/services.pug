@@ -1,0 +1,25 @@
+doctype html
+html
+  head
+    title Services
+    link(rel="stylesheet", href="/styles/styles.css")
+  body
+    include header.pug
+
+    main
+      .admin-container
+        h2 Streaming Services
+
+        ul#serviceList.admin-list
+          each service in services
+            li
+              a(href=`/services/${service.id}`)= service.name
+              img(src="/images/remove.svg", class="remove-img", data-id=service.id, alt="Remove")
+
+        .add-service-form
+          input#serviceName(type="text", placeholder="Enter service name")
+          button#addServiceBtn Add Service
+
+        p#adminAlert.admin-alert
+          
+    script(src="/scripts/services.js")

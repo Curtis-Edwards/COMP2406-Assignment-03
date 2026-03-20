@@ -1,0 +1,79 @@
+doctype html
+html
+    head
+        title Service Info
+        link(rel="stylesheet", href="/styles/styles.css")
+    body
+        include header.pug
+
+        main
+            .admin-container
+                h2= service.name
+
+                // =====================
+                // EDIT SERVICE INFO
+                // =====================
+                h3 Edit Service Info
+                .add-service-form
+                    input#nameInput(type="text", value=service.name)
+                    input#feeInput(type="number", step="0.01", value=service.serviceFee)
+                    input#minInput(type="number", step="0.01", value=service.minOrder)
+                    button#saveBtn Save Changes
+
+                // =====================
+                // ADD GENRE
+                // =====================
+                h3 Add Genre
+                .add-service-form
+                    input#genreInput(type="text", placeholder="New genre")
+                    button#addGenreBtn Add Genre
+
+                // =====================
+                // ADD MOVIE
+                // =====================
+                h3 Add Movie
+                .add-service-form
+                    select#genreSelect
+                        each val in Object.keys(service.genres)
+                            option(value=val)= val
+
+                    input#titleInput(type="text", placeholder="Title")
+                    input#descInput(type="text", placeholder="Description")
+                    input#yearInput(type="number", placeholder="Year")
+                    input#priceInput(type="number", step="0.01", placeholder="Price")
+
+                    button#addMovieBtn Add Movie
+
+                // =====================
+                // MOVIE LIST
+                // =====================
+                h3 Movies
+                .stats-container
+                    each genre in Object.keys(service.genres)
+                        h4= genre
+                        table
+                            tr
+                                th ID
+                                th Title
+                                th Description
+                                th Year
+                                th Price
+                                th Remove
+
+                            each movie in service.genres[genre]
+                                tr
+                                    td= movie.id
+                                    td= movie.title
+                                    td= movie.description
+                                    td= movie.year
+                                    td= movie.price
+                                    td
+                                        img.remove-img(
+                                            src="/images/remove.svg",
+                                            data-id=movie.id,
+                                            data-genre=genre
+                                        )
+
+    script.
+        const serviceID = !{service.id};
+    script(src="/scripts/serviceInfo.js")
